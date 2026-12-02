@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="format-detection" content="telephone=no">
+<title>Tannentaxi Plakat</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1b1b1b;display:flex;justify-content:center;padding:16px;font-family:Lato,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.poster{container-type:inline-size;width:min(100%,820px);aspect-ratio:297/420;position:relative;overflow:hidden;color:#f6efe1;
+background:radial-gradient(circle at 50% 30%,#1f5c3c 0%,#0f3a26 55%,#0a2a1b 100%);
+border:1.2cqw solid #d4a94f;outline:0.4cqw solid #0a2a1b;outline-offset:-2.4cqw;
+display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 6cqw 5cqw;
+-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.snow{position:absolute;inset:0;pointer-events:none;opacity:.35;
+background-image:radial-gradient(circle,#fff 0.25cqw,transparent 0.3cqw),radial-gradient(circle,#fff 0.15cqw,transparent 0.2cqw);
+background-size:9cqw 9cqw,5cqw 5cqw;background-position:0 0,2.5cqw 3cqw}
+.poster>*{position:relative}
+.garland{width:112%;margin-top:-1cqw}
+.kicker{letter-spacing:.6cqw;text-transform:uppercase;font-size:2.3cqw;color:#d4a94f;font-weight:700;margin-top:1cqw}
+h1{font-family:'Playfair Display',serif;font-weight:800;font-size:15cqw;line-height:1;color:#e8c46e;
+text-shadow:0 .5cqw 1.5cqw rgba(0,0,0,.45);margin-top:1cqw}
+.tag{font-family:'Playfair Display',serif;font-style:italic;font-size:5.2cqw;margin-top:1.5cqw}
+.divider{display:flex;align-items:center;gap:2cqw;width:60%;margin:3cqw 0 2cqw;color:#d4a94f;font-size:3cqw}
+.divider:before,.divider:after{content:"";flex:1;height:.25cqw;background:linear-gradient(90deg,transparent,#d4a94f,transparent)}
+.car{width:46cqw;margin:1cqw 0}
+.lead{font-size:3.4cqw;line-height:1.4;max-width:80cqw}
+.lead b{color:#e8c46e}
+.steps{display:flex;gap:3cqw;margin:4cqw 0 3.5cqw;width:100%}
+.step{flex:1;border:.3cqw solid rgba(212,169,79,.5);border-radius:2cqw;padding:2.5cqw 1.5cqw;background:rgba(0,0,0,.18)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:6.5cqw;height:6.5cqw;border-radius:50%;
+background:#d4a94f;color:#0f3a26;font-weight:900;font-size:3.2cqw;margin-bottom:1.2cqw}
+.step h3{font-family:'Playfair Display',serif;font-size:3.4cqw;color:#e8c46e}
+.step p{font-size:2.3cqw;margin-top:.6cqw;opacity:.9}
+.prices{width:100%;background:#f6efe1;color:#0f3a26;border-radius:2.5cqw;padding:3cqw 3cqw 2.5cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.35)}
+.prices h2{font-family:'Playfair Display',serif;font-size:4.2cqw}
+.row{display:flex;justify-content:space-around;margin-top:2cqw}
+.price{flex:1}
+.price .eur{font-family:'Playfair Display',serif;font-weight:800;font-size:8cqw;color:#a3242c;line-height:1}
+.price .size{font-size:2.4cqw;font-weight:700;margin-top:.5cqw}
+.price+.price{border-left:.25cqw solid #d4a94f}
+.extras{margin-top:2cqw;padding-top:1.8cqw;border-top:.25cqw dashed #d4a94f;font-size:2.5cqw}
+.extras b{color:#a3242c}
+.bonus{margin-top:3.5cqw;background:#a3242c;color:#fff;font-weight:900;font-size:2.8cqw;padding:1.6cqw 4cqw;border-radius:5cqw;
+border:.3cqw solid #e8c46e;transform:rotate(-1.5deg);box-shadow:0 .8cqw 2cqw rgba(0,0,0,.35)}
+.call{display:flex;align-items:center;gap:4cqw;margin-top:auto;padding-top:4cqw;width:100%;justify-content:center}
+.call-text{text-align:left}
+.call-text .q{font-family:'Playfair Display',serif;font-size:4.6cqw;color:#e8c46e}
+.call-text .tel{font-weight:900;font-size:8.5cqw;letter-spacing:.2cqw;white-space:nowrap;line-height:1.1}
+.call-text .names{font-size:2.5cqw;opacity:.9;margin-top:.5cqw}
+.qr{background:#f6efe1;padding:1.5cqw;border-radius:1.5cqw;text-align:center}
+.qr img{width:17cqw;height:17cqw;display:block}
+.qr span{display:block;color:#0f3a26;font-size:1.8cqw;font-weight:700;margin-top:.6cqw}
+.foot{margin-top:2.5cqw;font-size:2.2cqw;color:#d4a94f;letter-spacing:.15cqw}
+@page{size:A3;margin:0}
+@media print{body{background:none;padding:0}.poster{width:297mm;outline-offset:-2.4cqw}}
+</style>
+</head>
+<body>
+<div class="poster">
+<div class="snow"></div>
+
+<svg class="garland" viewBox="0 0 400 70">
+<path d="M0,8 Q100,48 200,14 Q300,48 400,8" fill="none" stroke="#1d6b42" stroke-width="10" stroke-linecap="round"/>
+<path d="M0,8 Q100,48 200,14 Q300,48 400,8" fill="none" stroke="#2f8a57" stroke-width="4" stroke-dasharray="2 5"/>
+<g stroke="#d4a94f" stroke-width="1">
+<line x1="60" y1="28" x2="60" y2="44"/><line x1="130" y1="32" x2="130" y2="52"/><line x1="200" y1="14" x2="200" y2="30"/>
+<line x1="270" y1="32" x2="270" y2="52"/><line x1="340" y1="28" x2="340" y2="44"/></g>
+<circle cx="60" cy="50" r="7" fill="#a3242c"/><circle cx="130" cy="58" r="8" fill="#d4a94f"/>
+<circle cx="200" cy="37" r="8" fill="#a3242c"/><circle cx="270" cy="58" r="8" fill="#d4a94f"/>
+<circle cx="340" cy="50" r="7" fill="#a3242c"/>
+<g fill="#fff" opacity=".5"><circle cx="58" cy="47" r="2"/><circle cx="127" cy="55" r="2"/><circle cx="197" cy="34" r="2"/><circle cx="267" cy="55" r="2"/><circle cx="338" cy="47" r="2"/></g>
+</svg>
+
+<div class="kicker">Lieferservice · Soltau &amp; Umgebung</div>
+<h1>Tannentaxi</h1>
+<div class="tag">Der Baum fährt Taxi. Sie nicht.</div>
+
+<svg class="car" viewBox="0 0 200 110">
+<polygon points="26,26 142,10 142,40" fill="#2f8a57"/>
+<polygon points="40,25 142,16 142,34" fill="#1d6b42"/>
+<rect x="142" y="21" width="16" height="8" rx="2" fill="#8a5a2b"/>
+<g stroke="#d4a94f" stroke-width="2.5"><line x1="72" y1="12" x2="72" y2="44"/><line x1="112" y1="8" x2="112" y2="44"/></g>
+<path d="M14,90 L14,72 Q16,62 28,60 L58,57 L76,45 Q80,42 88,42 L128,42 Q136,42 142,47 L158,57 L178,61 Q188,63 188,74 L188,90 Z" fill="#d4a94f"/>
+<path d="M66,57 L80,47 L104,47 L104,57 Z M110,47 L130,47 L144,57 L110,57 Z" fill="#0f3a26" opacity=".85"/>
+<rect x="178" y="68" width="8" height="5" rx="2" fill="#fff6c8"/>
+<circle cx="52" cy="90" r="14" fill="#0a2a1b"/><circle cx="52" cy="90" r="5" fill="#d4a94f"/>
+<circle cx="152" cy="90" r="14" fill="#0a2a1b"/><circle cx="152" cy="90" r="5" fill="#d4a94f"/>
+</svg>
+
+<p class="lead">Sie kaufen Ihren Baum – <b>wir bringen ihn noch am selben Tag</b> bis vor Ihre Haustür. Kein Schleppen, keine Nadeln im Auto.</p>
+
+<div class="divider">✦</div>
+
+<div class="steps">
+<div class="step"><div class="num">1</div><h3>Baum kaufen</h3><p>Hier am Stand oder überall in Soltau &amp; Umgebung</p></div>
+<div class="step"><div class="num">2</div><h3>Uns anrufen</h3><p>Direkt nach dem Kauf, wir holen ihn ab</p></div>
+<div class="step"><div class="num">3</div><h3>Zurücklehnen</h3><p>Lieferung noch am selben Tag</p></div>
+</div>
+
+<div class="prices">
+<h2>Unsere Preise</h2>
+<div class="row">
+<div class="price"><div class="eur">15 €</div><div class="size">bis 1,50 m</div></div>
+<div class="price"><div class="eur">20 €</div><div class="size">bis 2 m</div></div>
+<div class="price"><div class="eur">25 €</div><div class="size">über 2 m</div></div>
+</div>
+<div class="extras">Extras: Aufstellen im Ständer <b>+5 €</b> · Abholung im Januar <b>+10 €</b></div>
+</div>
+
+<div class="bonus">Am Telefon „Plakat“ sagen – Aufstellen gratis!</div>
+
+<div class="call">
+<div class="call-text">
+<div class="q">Baum gekauft? Jetzt anrufen!</div>
+<div class="tel"><a href="tel:015732562556">01573 256 2556</a></div>
+<div class="names">Jonathan Reisewitz &amp; Jakob Weber · auch per WhatsApp</div>
+</div>
+<div class="qr">
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;margin=0&amp;color=0f3a26&amp;data=https%3A%2F%2Ftannentaxi.github.io" alt="QR-Code zur Website">
+<span>tannentaxi.github.io</span>
+</div>
+</div>
+
+<div class="foot">Bezahlung bar oder per Überweisung · Frohe Weihnachten!</div>
+</div>
+</body>
+</html>
